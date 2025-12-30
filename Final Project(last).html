@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>台灣大型重機市場趨勢分析</title>
+  <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+
+  <style>
+    body {
+      font-family: "Noto Sans TC", Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    .title {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 28px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: gray;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: #ffffff;
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 25px 30px;
+      border-radius: 14px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .card h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .flex {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .chart {
+      flex: 2;
+    }
+
+    .text {
+      flex: 1;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    ul {
+      line-height: 1.9;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: gray;
+      margin: 40px 0 20px;
+    }
+
+    footer a {
+      color: #0066cc;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+  </style>
+</head>
+
+<body>
+
+
+  <h1 class="title">台灣大型重機市場趨勢分析</h1>
+  <p class="subtitle">107–113 年 HONDA 與 YAMAHA 掛牌數比較</p>
+
+
+  <div class="card">
+    <h2>歷年大型重機掛牌數變化（長條圖）</h2>
+    <div id="chart_div" style="width:100%; height:450px;"></div>
+  </div>
+
+
+  <div class="card flex">
+    <div class="chart">
+      <h2>品牌市占率（圓餅圖）</h2>
+      <div id="pie_div" style="width:100%; height:400px;"></div>
+    </div>
+    <div class="text">
+      <h3>趨勢分析重點</h3>
+      <ul>
+        <li>109–111 年受疫情影響，重機掛牌數明顯成長。</li>
+        <li>疫情解封後，通勤與休閒模式回歸正常，需求下降。</li>
+        <li>測速照相增加與罰款提高，降低購車與騎乘意願。</li>
+        <li>HONDA 因 CBR650R 配置與外型符合台灣市場需求，市占率反超 YAMAHA。</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <footer>
+    <a href="https://reurl.cc/MMDq44" target="_blank">
+      資料來源：交通部公路局統計查詢網 ｜ 製作單位:交通部
+    <a/>
+  </footer>
+
+  <script>
+    google.charts.load('current', { packages: ['corechart', 'bar'] });
+    google.charts.setOnLoadCallback(drawChart);
+
+    function drawChart() {
+
+      var data = google.visualization.arrayToDataTable([
+        ['年', '總計', 'HONDA', 'YAMAHA'],
+        ['107年', 16569, 2641, 4331],
+        ['108年', 16497, 3467, 3871],
+        ['109年', 20723, 4531, 5030],
+        ['110年', 25656, 8974, 4371],
+        ['111年', 27901, 8905, 3445],
+        ['112年', 27200, 9828, 3654],
+        ['113年', 19925, 5708, 2243]
+      ]);
+
+      var view = new google.visualization.DataView(data);
+      view.setColumns([
+        0,
+        1, { calc: 'stringify', sourceColumn: 1, type: 'string', role: 'annotation' },
+        2, { calc: 'stringify', sourceColumn: 2, type: 'string', role: 'annotation' },
+        3, { calc: 'stringify', sourceColumn: 3, type: 'string', role: 'annotation' }
+      ]);
+
+      var options = {
+        title: 'HONDA & YAMAHA 歷年大型重機掛牌比較',
+        colors: ['#888888', '#cc0000', '#003399'],
+        hAxis: { title: '年' },
+        vAxis: { title: '數量' },
+        annotations: {
+          alwaysOutside: true,
+          textStyle: { fontSize: 12, bold: true }
+        }
+      };
+
+      var chart = new google.visualization.ColumnChart(
+        document.getElementById('chart_div')
+      );
+      chart.draw(view, options);
+
+      var pieData = google.visualization.arrayToDataTable([
+        ['品牌', '掛牌數'],
+        ['HONDA', 2641+3467+4531+8974+8905+9828+5708],
+        ['YAMAHA', 4331+3871+5030+4371+3445+3654+2243]
+      ]);
+
+      var pieOptions = {
+        title: '107–113 年 HONDA 與 YAMAHA 掛牌占比',
+        pieHole: 0.4,
+        pieSliceText: 'percentage',
+        legend: { position: 'bottom' }
+      };
+
+      var pieChart = new google.visualization.PieChart(
+        document.getElementById('pie_div')
+      );
+      pieChart.draw(pieData, pieOptions);
+    }
+  </script>
+
+</body>
+</html>
